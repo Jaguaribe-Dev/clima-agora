@@ -14,8 +14,5 @@ Site para consultar as condições climáticas atuais e a previsão de cinco dia
 - HTML5 para a estrutura da página
 - CSS3 para o layout responsivo e a interface
 - JavaScript (Fetch API, `URL` e `URLSearchParams`) para consultar a API e renderizar os dados
-- Open-Meteo Geocoding API e Weather Forecast API
+- Open-Meteo Geocoding API
 
-## Executar localmente
-
-Abra `index.html` em um navegador ou use uma extensão como Live Server no VS Code.
