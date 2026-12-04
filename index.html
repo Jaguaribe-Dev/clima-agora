@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f1f4f7">
+    <meta name="description" content="Consulte as condições climáticas atuais e a previsão para os próximos dias.">
+    <title>Clima Agora — Previsão do tempo</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="#inicio" aria-label="Clima Agora, início">
+                <span class="brand-mark" aria-hidden="true">☼</span>
+                <span>clima<span class="brand-accent">agora</span></span>
+            </a>
+            <p class="topbar-note"><span class="live-dot" aria-hidden="true"></span> Previsão em tempo real</p>
+        </header>
+
+        <main id="inicio">
+            <section class="intro" aria-labelledby="page-title">
+               
+                <h1 id="page-title"><span><br>O tempo por aí.</span></h1>
+                <p class="intro-copy">Pesquise uma cidade e confira as condições climáticas atuais e a previsão para os próximos dias.</p>
+
+                <form class="search-form" id="search-form" role="search">
+                    <label class="sr-only" for="city-input">Nome da cidade</label>
+                    <span class="search-icon" aria-hidden="true">⌕</span>
+                    <input id="city-input" name="city" type="search" placeholder="Digite uma cidade (ex.: Fortaleza)" autocomplete="address-level2" minlength="2" required>
+                    <button type="submit" id="search-button"><span>Buscar</span><span aria-hidden="true">→</span></button>
+                </form>
+                <p class="search-hint">Experimente: Fortaleza, São Paulo ou Lisboa</p>
+            </section>
+
+            <p class="status-message" id="status-message" role="status" aria-live="polite">Buscando as condições de Fortaleza…</p>
+
+            <section class="weather-panel" id="weather-panel" aria-label="Condições climáticas" hidden>
+                <div class="current-weather">
+                    <div class="current-main">
+                        <div class="location-line">
+                            <div>
+                                <p class="eyebrow">Agora em</p>
+                                <h2 id="location-name">—</h2>
+                                <p class="location-time" id="location-time">—</p>
+                            </div>
+                            <span class="weather-icon" id="current-icon" aria-hidden="true">☀️</span>
+                        </div>
+                        <div class="temperature-line">
+                            <p class="temperature"><span id="current-temperature">—</span><span class="degree">°</span></p>
+                            <div class="condition-wrap">
+                                <p class="condition" id="current-condition">—</p>
+                                <p class="feels-like">Sensação de <strong id="feels-like">—</strong>°</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="weather-details" aria-label="Detalhes do clima">
+                        <article class="detail-card">
+                            <span class="detail-icon" aria-hidden="true">◌</span>
+                            <p class="detail-label">Umidade</p>
+                            <p class="detail-value"><span id="humidity">—</span><small>%</small></p>
+                        </article>
+                        <article class="detail-card">
+                            <span class="detail-icon" aria-hidden="true">↗</span>
+                            <p class="detail-label">Vento</p>
+                            <p class="detail-value"><span id="wind-speed">—</span><small> km/h</small></p>
+                        </article>
+                        <article class="detail-card">
+                            <span class="detail-icon" aria-hidden="true">▤</span>
+                            <p class="detail-label">Chuva hoje</p>
+                            <p class="detail-value"><span id="rain-chance">—</span><small>%</small></p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="forecast-section">
+                    <div class="forecast-heading">
+                        <div>
+                            <p class="eyebrow">Próximos dias</p>
+                            <h3>Previsão de 5 dias</h3>
+                        </div>
+                        <p class="unit-label">Temperaturas em °C</p>
+                    </div>
+                    <div class="forecast-grid" id="forecast-grid"></div>
+                </div>
+            </section>
+
+            <section class="empty-state" id="empty-state" aria-label="Aguardando consulta">
+                <span class="empty-sun" aria-hidden="true">☼</span>
+                <p>O clima muda. Sua curiosidade também pode.</p>
+                <span>Busque uma cidade para começar.</span>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>Dados meteorológicos por <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p>
+            <p>Projeto de estudo • HTML, CSS e JavaScript</p>
+        </footer>
+    </div>
+</body>
+</html>
+
+
+
+
